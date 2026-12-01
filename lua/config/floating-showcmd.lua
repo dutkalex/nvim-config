@@ -67,10 +67,25 @@ M.enable = function()
     return (text:gsub("<20>", "␣"):gsub("<Space>", "␣"))
   end
 
+  -- Showcmd renders a special key as "~@" followed by the second byte of its
+  -- internal code. All arrows start with 'k', so they all render as "~@k".
+  local showcmd_form = function(key)
+    if #key < 2 or string.byte(key, 1) ~= 0x80 then
+      return ""
+    end
+    return "~@" .. string.char(string.byte(key, 2))
+  end
+
   local is_aborted = function(text)
     return text:find("\27", 1, true) ~= nil
       or text:find("^[", 1, true) ~= nil
       or text:find("<Esc>", 1, true) ~= nil
+  end
+
+  local is_ignored = function(text)
+    -- Neovim renders special keys whose second code byte is 'k' (including
+    -- every arrow key) as the unreadable "~@k". Never echo that in the float.
+    return ignore[text] or text:find("~@k", 1, true) ~= nil
   end
 
   local get_text = function(content)
@@ -206,7 +221,7 @@ M.enable = function()
       return
     end
 
-    if ignore[text] then
+    if is_ignored(text) then
       last_pending = ""
       typed_fallback = ""
       pending_at_clear = ""
@@ -244,14 +259,8 @@ M.enable = function()
   -- When a mapping completes, on_key receives its whole LHS as `typed`, while
   -- discarded prefixes are re-injected one key at a time. Use that to show the
   -- completed keymap briefly in green and to re-enable normal showcmd updates.
-  vim.on_key(function(_, typed)
-    if typed == "" then
-      return
-    end
-
+  vim.on_key(function(key, typed)
     local mode = vim.api.nvim_get_mode().mode
-    local raw = vim.fn.keytrans(typed)
-    local display = normalize(raw)
 
     -- Keys typed after leaving Normal-mode command state are not part of a
     -- showcmd sequence (e.g. text inserted after "i").
@@ -259,6 +268,29 @@ M.enable = function()
       typed_fallback = ""
       return
     end
+
+    if typed == "" then
+      -- Special keys such as arrows have no pre-mapping `typed` text. When
+      -- one is re-injected after a mapping timeout, match its showcmd form
+      -- against the prefix that was just cleared so it is not flashed.
+      local display = normalize(vim.fn.keytrans(key))
+      local form = showcmd_form(key)
+      if pending_at_clear ~= ""
+        and (display == pending_at_clear or form == pending_at_clear)
+      then
+        typed_fallback = ""
+        reinserting = true
+        vim.defer_fn(function()
+          if reinserting then
+            reinserting = false
+          end
+        end, 100)
+      end
+      return
+    end
+
+    local raw = vim.fn.keytrans(typed)
+    local display = normalize(raw)
 
     -- Ignore keys consumed by an operator (e.g. the "f" in "df"); they are
     -- not completing a Normal-mode mapping even when "f" itself is mapped.

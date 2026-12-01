@@ -18,8 +18,25 @@ local enable_lua = function()
         },
       },
     },
+    -- Disable lua_ls formatting
+    on_init = function(client)
+      client.server_capabilities.documentFormattingProvider = nil
+      client.server_capabilities.documentRangeFormattingProvider = nil
+    end,
   }
   vim.lsp.enable({ "lua_ls" })
+
+  if vim.fn.executable("stylua") ~= 1 then
+    vim.notify("stylua not found; Lua formatting is disabled", vim.log.levels.WARN)
+    return
+  end
+
+  vim.lsp.config.stylua = {
+    cmd = { "stylua", "--lsp" },
+    filetypes = { "lua" },
+    root_markers = { "stylua.toml", ".stylua.toml", ".git" },
+  }
+  vim.lsp.enable({ "stylua" })
 end
 
 local enable_cpp = function()

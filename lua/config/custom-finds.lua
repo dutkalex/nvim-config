@@ -4,8 +4,8 @@ local finders = require("telescope.finders")
 local sorters = require("telescope.sorters")
 local make_entry = require("telescope.make_entry")
 local conf = require("telescope.config").values
-local actions = require('telescope.actions')
-local action_state = require('telescope.actions.state')
+local actions = require("telescope.actions")
+local action_state = require("telescope.actions.state")
 
 local utils = require("config.utils")
 
@@ -19,8 +19,8 @@ local open_in_new_tab = function(_, map)
     end
   end
 
-  map('i', '<C-CR>', fn)
-  map('n', '<C-CR>', fn)
+  map("i", "<C-CR>", fn)
+  map("n", "<C-CR>", fn)
   return true
 end
 
@@ -45,7 +45,7 @@ M.find_code = function(opts)
     opts.cwd = require("oil").get_current_dir()
   end
 
-  local finder = finders.new_async_job {
+  local finder = finders.new_async_job({
     command_generator = function(prompt)
       if not prompt or prompt == "" then
         return nil
@@ -64,22 +64,24 @@ M.find_code = function(opts)
       end
 
       ---@diagnostic disable-next-line: deprecated
-      return vim.tbl_flatten {
+      return vim.tbl_flatten({
         args,
         { "--color=never", "--no-heading", "--with-filename", "--line-number", "--column", "--smart-case" },
-      }
+      })
     end,
     entry_maker = make_entry.gen_from_vimgrep(opts),
     cwd = opts.cwd,
-  }
+  })
 
-  pickers.new(opts, {
-    debounce = 100,
-    prompt_title = "Find Code",
-    finder = finder,
-    previewer = conf.grep_previewer(opts),
-    sorter = sorters.empty(),
-  }):find()
+  pickers
+    .new(opts, {
+      debounce = 100,
+      prompt_title = "Find Code",
+      finder = finder,
+      previewer = conf.grep_previewer(opts),
+      sorter = sorters.empty(),
+    })
+    :find()
 end
 
 ---@brief Find the LSP definitions for the symbol under the cursor

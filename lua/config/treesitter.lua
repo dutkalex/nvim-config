@@ -13,7 +13,7 @@ local parsers = {
   "astro",
   "css",
   "javascript",
-  "typescript"
+  "typescript",
 }
 
 local start_highlighting = function(ev)
@@ -42,7 +42,7 @@ local enable = function()
     vim.notify("Treesitter CLI not available", vim.log.levels.INFO)
     return
   end
-  require('nvim-treesitter').install(parsers)
+  require("nvim-treesitter").install(parsers)
 
   vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("treesitter_highlighting", { clear = true }),

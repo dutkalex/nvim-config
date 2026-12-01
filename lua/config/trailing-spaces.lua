@@ -10,7 +10,7 @@ local hide = function()
 end
 
 local auto_highlight = function()
-  vim.api.nvim_create_autocmd("BufEnter",    { callback = show })
+  vim.api.nvim_create_autocmd("BufEnter", { callback = show })
   vim.api.nvim_create_autocmd("InsertEnter", { callback = hide })
   vim.api.nvim_create_autocmd("InsertLeave", { callback = show })
 end

@@ -77,9 +77,7 @@ M.enable = function()
   end
 
   local is_aborted = function(text)
-    return text:find("\27", 1, true) ~= nil
-      or text:find("^[", 1, true) ~= nil
-      or text:find("<Esc>", 1, true) ~= nil
+    return text:find("\27", 1, true) ~= nil or text:find("^[", 1, true) ~= nil or text:find("<Esc>", 1, true) ~= nil
   end
 
   local is_ignored = function(text)
@@ -234,8 +232,7 @@ M.enable = function()
       -- Neovim re-injects the keys of a discarded mapping prefix one at a
       -- time. Only suppress that immediate leftover update; a following
       -- command (e.g. the "gg" after a timed-out "g") is still real.
-      local reinserted = vim.fn.strchars(text) == 1
-        and pending_at_clear:find(text, 1, true) ~= nil
+      local reinserted = vim.fn.strchars(text) == 1 and pending_at_clear:find(text, 1, true) ~= nil
       was_mapping = false
       pending_at_clear = ""
       if reinserted then
@@ -275,9 +272,7 @@ M.enable = function()
       -- against the prefix that was just cleared so it is not flashed.
       local display = normalize(vim.fn.keytrans(key))
       local form = showcmd_form(key)
-      if pending_at_clear ~= ""
-        and (display == pending_at_clear or form == pending_at_clear)
-      then
+      if pending_at_clear ~= "" and (display == pending_at_clear or form == pending_at_clear) then
         typed_fallback = ""
         reinserting = true
         vim.defer_fn(function()
@@ -301,11 +296,7 @@ M.enable = function()
         -- "f"). Don't mistake that for a completed single-key mapping.
         if pending_at_clear ~= "" then
           if vim.fn.strchars(display) == 1 then
-            local last = vim.fn.strcharpart(
-              pending_at_clear,
-              vim.fn.strchars(pending_at_clear) - 1,
-              1
-            )
+            local last = vim.fn.strcharpart(pending_at_clear, vim.fn.strchars(pending_at_clear) - 1, 1)
             if last == display then
               typed_fallback = ""
               reinserting = true

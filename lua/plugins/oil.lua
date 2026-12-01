@@ -1,5 +1,5 @@
 return {
-  'stevearc/oil.nvim',
+  "stevearc/oil.nvim",
   opts = {
     float = { border = "rounded" },
     confirmation = { border = "rounded" },

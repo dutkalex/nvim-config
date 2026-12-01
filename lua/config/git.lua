@@ -19,7 +19,9 @@ M.stage_hunk = utils.if_not_oil(gitsigns.stage_hunk)
 M.reset_hunk = utils.if_not_oil(gitsigns.reset_hunk)
 
 ---@brief Show the diffs for all the git hunks of the file
-M.preview_buffer_hunks_inline = utils.if_not_oil(function() gitsigns.diffthis(nil, { unified = true }) end)
+M.preview_buffer_hunks_inline = utils.if_not_oil(function()
+  gitsigns.diffthis(nil, { unified = true })
+end)
 
 ---@brief Add all the git hunks of the file to the staging area
 M.stage_buffer_hunks = utils.if_not_oil(gitsigns.stage_buffer)

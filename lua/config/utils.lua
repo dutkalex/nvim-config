@@ -1,37 +1,35 @@
 local current_directory = function()
-  if vim.fn.bufname() == '' then
-    return vim.uv.cwd()           -- No file open
+  if vim.fn.bufname() == "" then
+    return vim.uv.cwd() -- No file open
   else
-    return vim.fn.expand('%:p:h') -- Path of the currently opened file
+    return vim.fn.expand("%:p:h") -- Path of the currently opened file
   end
 end
 
 local normalize_dir = function(path)
-  path = vim.fn.fnamemodify(path, ':p')
-  if path ~= '/' then
-    path = path:gsub('/$', '')
+  path = vim.fn.fnamemodify(path, ":p")
+  if path ~= "/" then
+    path = path:gsub("/$", "")
   end
   return path
 end
 
 local git_root_from = function(path)
   path = normalize_dir(path)
-  while path ~= '/' and path ~= '' and path ~= '.' do
-    if vim.fn.isdirectory(path .. '/.git') == 1 then -- ignores git submodules
+  while path ~= "/" and path ~= "" and path ~= "." do
+    if vim.fn.isdirectory(path .. "/.git") == 1 then -- ignores git submodules
       return path
     end
-    path = vim.fn.fnamemodify(path, ':h')
+    path = vim.fn.fnamemodify(path, ":h")
   end
 end
 
 local find_git_root = function()
-  return git_root_from(current_directory())
-      or git_root_from(vim.uv.cwd())
-      or normalize_dir(vim.uv.cwd())
+  return git_root_from(current_directory()) or git_root_from(vim.uv.cwd()) or normalize_dir(vim.uv.cwd())
 end
 
 local highlight_yanked_text = function()
-  vim.highlight.on_yank({ higroup = 'Search' })
+  vim.highlight.on_yank({ higroup = "Search" })
 end
 
 local if_not_oil = function(fn)

@@ -1,14 +1,14 @@
-require("config.lazy")            -- Loads lua/plugins/*.lua files
+require("config.lazy") -- Loads lua/plugins/*.lua files
 
-vim.opt.number = true             -- show line numbers
-vim.opt.scrolloff = 12            -- padding between cursor and top/bottom
-vim.opt.signcolumn = "yes"        -- always display sign column
+vim.opt.number = true -- show line numbers
+vim.opt.scrolloff = 12 -- padding between cursor and top/bottom
+vim.opt.signcolumn = "yes" -- always display sign column
 vim.opt.clipboard = "unnamedplus" -- use system clipboard
-vim.opt.expandtab = true          -- insert spaces instead of tabs
-vim.opt.splitbelow = true         -- open horizontal split on the bottom
-vim.opt.splitright = true         -- open vertical split on the right
-vim.opt.cursorline = true         -- highlight current line
-vim.opt.inccommand = "split"      -- show find-replaces live
+vim.opt.expandtab = true -- insert spaces instead of tabs
+vim.opt.splitbelow = true -- open horizontal split on the bottom
+vim.opt.splitright = true -- open vertical split on the right
+vim.opt.cursorline = true -- highlight current line
+vim.opt.inccommand = "split" -- show find-replaces live
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
@@ -34,47 +34,46 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   group = vim.api.nvim_create_augroup("noice_cmdline_border", { clear = true }),
   callback = function()
     vim.api.nvim_set_hl(0, "NoiceCmdlinePopupBorderCmdline", { link = "DiagnosticSignWarn" })
-    vim.api.nvim_set_hl(0, "NoiceCmdlinePopupBorderSearch",  { link = "DiagnosticSignWarn" })
-    vim.api.nvim_set_hl(0, "NoiceCmdlineIconCmdline",        { link = "DiagnosticSignWarn" })
-    vim.api.nvim_set_hl(0, "NoiceCmdlineIconSearch",         { link = "DiagnosticSignWarn" })
+    vim.api.nvim_set_hl(0, "NoiceCmdlinePopupBorderSearch", { link = "DiagnosticSignWarn" })
+    vim.api.nvim_set_hl(0, "NoiceCmdlineIconCmdline", { link = "DiagnosticSignWarn" })
+    vim.api.nvim_set_hl(0, "NoiceCmdlineIconSearch", { link = "DiagnosticSignWarn" })
   end,
 })
 
 vim.cmd.colorscheme("tokyonight")
-
 
 vim.keymap.set("n", "<leader>lz", "<cmd>Lazy<cr>", { desc = "Lazy" })
 
 vim.keymap.set("n", "<leader>nh", "<cmd>Noice history<cr>", { desc = "[N]otification [H]istory" })
 
 -- Navigate faster with Alt
-vim.keymap.set("n", "<A-Up>",   "10k", { silent = true })
+vim.keymap.set("n", "<A-Up>", "10k", { silent = true })
 vim.keymap.set("n", "<A-Down>", "10j", { silent = true })
 
 -- Select with Shift
-vim.keymap.set("n", "<S-Up>",    "v<Up>",    { silent = true })
-vim.keymap.set("n", "<S-Down>",  "v<Down>",  { silent = true })
-vim.keymap.set("n", "<S-Left>",  "v<Left>",  { silent = true })
+vim.keymap.set("n", "<S-Up>", "v<Up>", { silent = true })
+vim.keymap.set("n", "<S-Down>", "v<Down>", { silent = true })
+vim.keymap.set("n", "<S-Left>", "v<Left>", { silent = true })
 vim.keymap.set("n", "<S-Right>", "v<Right>", { silent = true })
 
-vim.keymap.set("v", "<S-Up>",    "<Up>",    { silent = true })
-vim.keymap.set("v", "<S-Down>",  "<Down>",  { silent = true })
-vim.keymap.set("v", "<S-Left>",  "<Left>",  { silent = true })
+vim.keymap.set("v", "<S-Up>", "<Up>", { silent = true })
+vim.keymap.set("v", "<S-Down>", "<Down>", { silent = true })
+vim.keymap.set("v", "<S-Left>", "<Left>", { silent = true })
 vim.keymap.set("v", "<S-Right>", "<Right>", { silent = true })
 
-vim.keymap.set("i", "<S-Up>",    "<Esc>v<Up>",    { silent = true })
-vim.keymap.set("i", "<S-Down>",  "<Esc>v<Down>",  { silent = true })
-vim.keymap.set("i", "<S-Left>",  "<Esc>v<Left>",  { silent = true })
+vim.keymap.set("i", "<S-Up>", "<Esc>v<Up>", { silent = true })
+vim.keymap.set("i", "<S-Down>", "<Esc>v<Down>", { silent = true })
+vim.keymap.set("i", "<S-Left>", "<Esc>v<Left>", { silent = true })
 vim.keymap.set("i", "<S-Right>", "<Esc>v<Right>", { silent = true })
 
 -- Move selection with Alt
-vim.keymap.set("v", "<A-Up>",     ":m '<-2<CR>gv=gv", { silent = true })
-vim.keymap.set("v", "<A-Down>",   ":m '>+1<CR>gv=gv", { silent = true })
-vim.keymap.set("n", "<S-A-Up>",   ":m-2<CR>",         { silent = true })
-vim.keymap.set("n", "<S-A-Down>", ":m+1<CR>",         { silent = true })
+vim.keymap.set("v", "<A-Up>", ":m '<-2<CR>gv=gv", { silent = true })
+vim.keymap.set("v", "<A-Down>", ":m '>+1<CR>gv=gv", { silent = true })
+vim.keymap.set("n", "<S-A-Up>", ":m-2<CR>", { silent = true })
+vim.keymap.set("n", "<S-A-Down>", ":m+1<CR>", { silent = true })
 
 -- Indent selection with Tab
-vim.keymap.set("v", "<Tab>",   ">gv", { silent = true })
+vim.keymap.set("v", "<Tab>", ">gv", { silent = true })
 vim.keymap.set("v", "<S-Tab>", "<gv", { silent = true })
 
 -- Jump to the last buffer
@@ -84,7 +83,7 @@ vim.keymap.set("n", "<BS>", "<cmd>b#<CR>", { silent = true, desc = "Last buffer"
 vim.keymap.set("n", utils.oil_parent_dir_key(), "<CMD>Oil<CR>", { desc = "Open parent directory" })
 
 -- Find commands (leader f)
-local telescope_builtin = require('telescope.builtin')
+local telescope_builtin = require("telescope.builtin")
 local custom_finds = require("config.custom-finds")
 
 vim.keymap.set("n", "<leader>ff", custom_finds.find_files, { desc = "[F]ind [F]ile" })
@@ -102,8 +101,8 @@ vim.keymap.set("v", "<leader>ef", utils.if_not_oil(utils.format_selection), { de
 
 -- Diagnostics commands (leader d)
 local diag = require("config.diagnostics")
-vim.keymap.set('n', '<leader>dn', diag.jump_next, { desc = "[D]iagnostic [N]ext" })
-vim.keymap.set('n', '<leader>dp', diag.jump_prev, { desc = "[D]iagnostic [P]revious" })
+vim.keymap.set("n", "<leader>dn", diag.jump_next, { desc = "[D]iagnostic [N]ext" })
+vim.keymap.set("n", "<leader>dp", diag.jump_prev, { desc = "[D]iagnostic [P]revious" })
 vim.keymap.set("n", "<leader>dl", diag.display_less, { desc = "[D]iagnostics display [L]ess" })
 vim.keymap.set("n", "<leader>dm", diag.display_more, { desc = "[D]iagnostics display [M]ore" })
 vim.keymap.set("n", "<leader>ds", diag.show_details, { desc = "[D]iagnostic [S]how details" })

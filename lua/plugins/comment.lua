@@ -1,5 +1,5 @@
 return {
-  'numToStr/Comment.nvim',
+  "numToStr/Comment.nvim",
   opts = {
     -- ---Add a space b/w comment and the line
     -- padding = true,
@@ -35,5 +35,5 @@ return {
     -- pre_hook = nil,
     -- ---Function to call after (un)comment
     -- post_hook = nil,
-  }
+  },
 }

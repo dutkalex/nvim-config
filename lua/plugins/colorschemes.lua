@@ -6,12 +6,12 @@ return {
     opts = {},
   },
   {
-    "loctvl842/monokai-pro.nvim"
+    "loctvl842/monokai-pro.nvim",
   },
   {
-    "EdenEast/nightfox.nvim"
+    "EdenEast/nightfox.nvim",
   },
   {
-    "rebelot/kanagawa.nvim"
+    "rebelot/kanagawa.nvim",
   },
 }

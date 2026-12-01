@@ -10,12 +10,7 @@ local config_fn = function(_, opts)
   function NuiView:get_layout()
     local layout = get_layout(self)
     local position = (self._view_opts and self._view_opts.position) or self._opts.position
-    if
-      position
-      and position.row == "bottom"
-      and layout.size
-      and type(layout.size.height) == "number"
-    then
+    if position and position.row == "bottom" and layout.size and type(layout.size.height) == "number" then
       local height = vim.api.nvim_win_get_height(vim.api.nvim_get_current_win())
       layout.position.row = math.max(0, height - 1 - CMDLINE_GAP - layout.size.height)
     end
@@ -52,7 +47,7 @@ return {
             { find = "%d more lines" },
           },
         },
-       opts = { skip = true },
+        opts = { skip = true },
       },
     },
     presets = {

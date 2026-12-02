@@ -26,6 +26,9 @@ local trailing_spaces = require("config.trailing-spaces")
 trailing_spaces.auto_highlight()
 trailing_spaces.auto_strip_diffs()
 
+local diag = require("config.diagnostics")
+diag.setup()
+
 local utils = require("config.utils")
 vim.api.nvim_create_autocmd("TextYankPost", { callback = utils.highlight_yanked_text })
 
@@ -100,7 +103,6 @@ vim.keymap.set("n", "<leader>ef", utils.if_not_oil(vim.lsp.buf.format), { desc =
 vim.keymap.set("v", "<leader>ef", utils.if_not_oil(utils.format_selection), { desc = "[E]dit [F]ormat" })
 
 -- Diagnostics commands (leader d)
-local diag = require("config.diagnostics")
 vim.keymap.set("n", "<leader>dn", diag.jump_next, { desc = "[D]iagnostic [N]ext" })
 vim.keymap.set("n", "<leader>dp", diag.jump_prev, { desc = "[D]iagnostic [P]revious" })
 vim.keymap.set("n", "<leader>dl", diag.display_less, { desc = "[D]iagnostics display [L]ess" })

@@ -1,19 +1,28 @@
-local diagnostic_threshold = vim.diagnostic.severity.HINT
+local LEVELS = {
+  { name = "ERROR", severity = vim.diagnostic.severity.ERROR },
+  { name = "WARN", severity = vim.diagnostic.severity.WARN },
+  { name = "INFO", severity = vim.diagnostic.severity.INFO },
+  { name = "HINT", severity = vim.diagnostic.severity.HINT },
+}
 
-local config_diagnostics = function(new_threshold)
-  diagnostic_threshold = new_threshold
+local current_threshold = #LEVELS
 
+local set_threshold = function(new_threshold)
   vim.diagnostic.config({
     severity_sort = true,
-    signs = { severity = { min = new_threshold } },
-    virtual_text = { severity = { min = new_threshold } },
-    underline = { severity = { min = vim.diagnostic.severity.HINT } },
+    signs = { severity = { min = LEVELS[new_threshold].severity } },
+    virtual_text = { severity = { min = LEVELS[new_threshold].severity } },
+    underline = { severity = { min = LEVELS[new_threshold].severity } },
   })
+
+  current_threshold = new_threshold
 end
 
-config_diagnostics(diagnostic_threshold)
-
 local M = {}
+
+M.setup = function()
+  set_threshold(#LEVELS)
+end
 
 ---@brief Display more diagnostics by lowering the severity threshold
 ---@note By default, all diagnostics (ERROR, WARN, INFO and HINT) are displayed
@@ -22,45 +31,38 @@ M.display_more = function()
     return
   end
 
-  if not vim.diagnostic.is_enabled() then
-    vim.diagnostic.enable(true)
-    config_diagnostics(vim.diagnostic.severity.ERROR)
-    vim.notify("Enabling diagnostics (ERROR only)")
-  elseif diagnostic_threshold == vim.diagnostic.severity.ERROR then
-    config_diagnostics(vim.diagnostic.severity.WARN)
-    vim.notify("Showing ERROR + WARN diagnostics", vim.log.levels.INFO)
-  elseif diagnostic_threshold == vim.diagnostic.severity.WARN then
-    config_diagnostics(vim.diagnostic.severity.INFO)
-    vim.notify("Showing ERROR + WARN + INFO diagnostics", vim.log.levels.INFO)
-  elseif diagnostic_threshold == vim.diagnostic.severity.INFO then
-    config_diagnostics(vim.diagnostic.severity.HINT)
-    vim.notify("Showing ERROR + WARN + INFO + HINT diagnostics", vim.log.levels.INFO)
-  else
-    vim.notify("Already showing all diagnostics (ERROR + WARN + INFO + HINT)", vim.log.levels.WARN)
+  if current_threshold == #LEVELS then
+    vim.notify("All diagnostics already enabled", vim.log.levels.WARN)
+    return
   end
+
+  if vim.diagnostic.is_enabled() then
+    set_threshold(current_threshold + 1)
+  else
+    vim.diagnostic.enable(true)
+    set_threshold(1)
+  end
+  vim.notify(LEVELS[current_threshold].name .. " diagnostics enabled", vim.log.levels.INFO)
 end
 
----@brief Display less LSP diagnostics by increasing the severity threshold
+---@brief Display less diagnostics by increasing the severity threshold
 ---@note By default, all diagnostics (ERROR, WARN, INFO and HINT) are displayed
 M.display_less = function()
   if vim.bo.filetype == "oil" then
     return
   end
 
-  if diagnostic_threshold == vim.diagnostic.severity.HINT then
-    config_diagnostics(vim.diagnostic.severity.INFO)
-    vim.notify("Showing ERROR + WARN + INFO diagnostics", vim.log.levels.INFO)
-  elseif diagnostic_threshold == vim.diagnostic.severity.INFO then
-    config_diagnostics(vim.diagnostic.severity.WARN)
-    vim.notify("Showing ERROR + WARN diagnostics", vim.log.levels.INFO)
-  elseif diagnostic_threshold == vim.diagnostic.severity.WARN then
-    config_diagnostics(vim.diagnostic.severity.ERROR)
-    vim.notify("Showing ERROR diagnostics", vim.log.levels.INFO)
-  elseif diagnostic_threshold == vim.diagnostic.severity.ERROR and vim.diagnostic.is_enabled() then
+  if not vim.diagnostic.is_enabled() then
+    vim.notify("All diagnostics already disabled", vim.log.levels.WARN)
+    return
+  end
+
+  if current_threshold == 1 then
     vim.diagnostic.enable(false)
-    vim.notify("Disabling diagnostics", vim.log.levels.INFO)
+    vim.notify("All diagnostics disabled", vim.log.levels.INFO)
   else
-    vim.notify("Diagnostics already disabled", vim.log.levels.WARN)
+    set_threshold(current_threshold - 1)
+    vim.notify(LEVELS[current_threshold + 1].name .. " diagnostics disabled", vim.log.levels.INFO)
   end
 end
 
